@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - id: app
+        run: |
+          if [ -f config/application.rb ] && [ ! -f bootstrap.sh ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.app.outputs.ready == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - if: steps.app.outputs.ready == 'true'
+        run: bin/rails db:prepare
+      - if: steps.app.outputs.ready == 'true'
+        run: bin/rails test
+      - if: steps.app.outputs.ready == 'true'
+        run: bin/rubocop

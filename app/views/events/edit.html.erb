@@ -1,0 +1,7 @@
+<% content_for :title, "Edit #{@event.title}" %>
+
+<h1>Edit event</h1>
+
+<%= render "form", event: @event %>
+
+<%= link_to "Back to the event", @event %>

@@ -1,0 +1,7 @@
+bob_at_dinner:
+  attendee: bob
+  attended_event: dinner
+
+alice_at_meetup:
+  attendee: alice
+  attended_event: meetup

@@ -1,0 +1,21 @@
+picnic:
+  title: Park picnic
+  location: Central Park
+  description: Bring a blanket.
+  date: <%= 3.days.from_now.to_fs(:db) %>
+  invite_only: false
+  creator: alice
+
+dinner:
+  title: Secret dinner
+  location: Alice's house
+  date: <%= 5.days.from_now.to_fs(:db) %>
+  invite_only: true
+  creator: alice
+
+meetup:
+  title: Ruby meetup
+  location: The library
+  date: <%= 10.days.ago.to_fs(:db) %>
+  invite_only: false
+  creator: bob

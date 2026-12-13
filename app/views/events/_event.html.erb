@@ -1,0 +1,10 @@
+<article class="event" id="<%= dom_id(event) %>">
+  <h3>
+    <%= link_to event.title, event %>
+    <% if event.invite_only? %><span class="badge">Private</span><% end %>
+  </h3>
+  <p class="meta">
+    <%= l(event.date, format: :long) %> at <%= event.location %>,
+    hosted by <%= link_to event.creator.name, user_path(event.creator) %>
+  </p>
+</article>

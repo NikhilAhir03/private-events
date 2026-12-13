@@ -1,0 +1,38 @@
+<%= form_with model: event do |form| %>
+  <% if event.errors.any? %>
+    <div class="alert">
+      <ul>
+        <% event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= form.label :date, "Date and time" %>
+    <%= form.datetime_local_field :date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :location %>
+    <%= form.text_field :location, placeholder: "Andy's house" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description, rows: 4 %>
+  </div>
+
+  <div class="field checkbox">
+    <%= form.check_box :invite_only %>
+    <%= form.label :invite_only, "Private: only people on the guest list can see it" %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

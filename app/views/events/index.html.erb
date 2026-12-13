@@ -1,0 +1,13 @@
+<% content_for :title, "Events" %>
+
+<h1>What's happening</h1>
+
+<section id="upcoming_events">
+  <h2>Upcoming events</h2>
+  <%= render(@upcoming_events) || tag.p("Nothing planned yet.") %>
+</section>
+
+<section id="past_events">
+  <h2>Past events</h2>
+  <%= render(@past_events) || tag.p("No past events.") %>
+</section>

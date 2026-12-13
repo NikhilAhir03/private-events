@@ -1,0 +1,49 @@
+<% content_for :title, @event.title %>
+
+<h1>
+  <%= @event.title %>
+  <% if @event.invite_only? %><span class="badge">Private</span><% end %>
+</h1>
+
+<p class="meta">
+  <%= l(@event.date, format: :long) %> at <%= @event.location %>,
+  hosted by <%= link_to @event.creator.name, user_path(@event.creator) %>
+</p>
+
+<% if @event.description.present? %>
+  <p><%= @event.description %></p>
+<% end %>
+
+<% if user_signed_in? && !@event.past? %>
+  <% if @my_attendance %>
+    <%= button_to "I can't go any more", event_attendance_path(@event, @my_attendance), method: :delete %>
+  <% elsif !@event.invite_only? || @event.creator == current_user %>
+    <%= button_to "Attend this event", event_attendances_path(@event) %>
+  <% end %>
+<% end %>
+
+<h2>Guest list (<%= @attendances.size %>)</h2>
+<ul id="attendees">
+  <% @attendances.each do |attendance| %>
+    <li>
+      <%= link_to attendance.attendee.name, user_path(attendance.attendee) %>
+      <% if @event.creator == current_user && attendance.attendee != current_user %>
+        <%= button_to "Remove", event_attendance_path(@event, attendance), method: :delete, class: "link-button" %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<% if @event.creator == current_user %>
+  <h2>Invite someone</h2>
+  <%= form_with url: event_attendances_path(@event), class: "inline-form" do |form| %>
+    <%= form.label :email, "Their email" %>
+    <%= form.email_field :email, required: true %>
+    <%= form.submit "Add to guest list" %>
+  <% end %>
+
+  <p class="actions">
+    <%= link_to "Edit event", edit_event_path(@event) %>
+    <%= button_to "Delete event", @event, method: :delete, form: { data: { turbo_confirm: "Delete this event?" } } %>
+  </p>
+<% end %>

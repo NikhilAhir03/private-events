@@ -1,0 +1,14 @@
+alice:
+  name: Alice Host
+  email: alice@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+bob:
+  name: Bob Guest
+  email: bob@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+carol:
+  name: Carol Outsider
+  email: carol@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>

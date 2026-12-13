@@ -1,0 +1,18 @@
+<% content_for :title, @user.name %>
+
+<h1><%= @user.name %></h1>
+
+<section id="created_events">
+  <h2>Events <%= @user == current_user ? "you are" : "#{@user.name} is" %> hosting</h2>
+  <%= render(@user.created_events.visible_to(current_user).order(:date)) || tag.p("None yet.") %>
+</section>
+
+<section id="upcoming_attended_events">
+  <h2>Going to</h2>
+  <%= render(@user.attended_events.visible_to(current_user).upcoming) || tag.p("No upcoming events.") %>
+</section>
+
+<section id="past_attended_events">
+  <h2>Went to</h2>
+  <%= render(@user.attended_events.visible_to(current_user).past) || tag.p("No past events.") %>
+</section>
